@@ -1,6 +1,16 @@
-using Tachikoma
-using Printf
-using RuntimeGeneratedFunctions
+import Pkg
+try
+  using Tachikoma
+  using Printf
+  using RuntimeGeneratedFunctions
+catch
+  println("Installing requisite packages")
+  Pkg.add("Tachikoma")
+  Pkg.add("RuntimeGeneratedFunctions")
+  using Tachikoma
+  using Printf
+  using RuntimeGeneratedFunctions
+end
 RuntimeGeneratedFunctions.init(@__MODULE__)
 @tachikoma_app
 
